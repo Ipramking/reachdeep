@@ -88,7 +88,7 @@ async function callClaude(opts: {
   const { apiKey, systemPrompt, userContent } = opts;
 
   const body: any = {
-    model: "claude-sonnet-4-20250514",
+    model: "claude-sonnet-4-6",
     max_tokens: 16000,
     system: systemPrompt,
     messages: [{ role: "user", content: userContent }],
@@ -130,7 +130,7 @@ async function callClaude(opts: {
     ...toolUse.input,
     _meta: {
       provider: "claude",
-      model: data.model || "claude-sonnet-4-20250514",
+      model: data.model || "claude-sonnet-4-6",
       input_tokens: inputTokens,
       output_tokens: outputTokens,
       cost_usd: Number(costUsd.toFixed(6)),

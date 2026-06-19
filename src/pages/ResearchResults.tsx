@@ -154,7 +154,7 @@ const ResearchResults = () => {
     if (!id) return;
     supabase
       .from("research_sessions")
-      .select("topic, results, sources")
+      .select("topic, results")
       .eq("id", id)
       .single()
       .then(({ data }) => {

@@ -233,7 +233,7 @@ If images or documents are attached, the research MUST be primarily about what i
       const GEMINI_API_KEY = Deno.env.get("GEMINI_API_KEY");
       if (!GEMINI_API_KEY) throw new Error("GEMINI_API_KEY is not configured");
 
-      const model = "gemini-3-flash-preview";
+      const model = "gemini-2.0-flash";
 
       const jsonSystemPrompt = systemPrompt + `\n\nYou MUST respond with ONLY a valid JSON object in this exact format, no markdown, no explanation:
 {

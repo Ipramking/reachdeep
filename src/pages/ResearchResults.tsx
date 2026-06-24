@@ -404,6 +404,21 @@ const ResearchResults = () => {
           </div>
         </motion.div>
 
+        {/* Findings — empty state for sessions saved before the fix */}
+        {research.findings.length === 0 && (
+          <motion.div custom={1} initial="hidden" animate="visible" variants={sectionVariants} className="glass rounded-2xl p-5 mb-3 text-center">
+            <p className="text-sm text-muted-foreground mb-3">
+              The detailed sections for this research couldn't be recovered.
+            </p>
+            <Button
+              onClick={() => navigate("/research")}
+              className="gradient-primary text-primary-foreground text-xs h-8 px-4 rounded-xl"
+            >
+              Generate new research
+            </Button>
+          </motion.div>
+        )}
+
         {/* Findings */}
         {research.findings.map((finding, i) => (
           <motion.div key={i} custom={i + 1} initial="hidden" animate="visible" variants={sectionVariants} className="glass rounded-2xl p-4 mb-3">

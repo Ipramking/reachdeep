@@ -309,17 +309,29 @@ const ResearchOutline = () => {
         topic, outline, attachments, provider: "claude",
       });
 
-      const meta = data?._meta ?? {};
-      await supabase
-        .from("research_sessions")
-        .update({
-          results: data,
-          sources: data.sources,
-          input_tokens:  meta.input_tokens  ?? 0,
-          output_tokens: meta.output_tokens ?? 0,
-          cost_usd:      meta.cost_usd      ?? 0,
-        })
-        .eq("id", id);
+      // Strip internal metadata from the stored results blob — those values
+      // are persisted in dedicated columns (input_tokens, output_tokens, cost_usd).
+      const { _meta: meta = {}, ...resultsPayload } = data ?? {};
+
+      // Retry the PATCH up to 3× — ERR_CONNECTION_RESET can happen after a
+      // long AI call when the idle TCP connection is reset by the network.
+      let saveError: any = null;
+      for (let attempt = 0; attempt < 3; attempt++) {
+        if (attempt > 0) await new Promise((r) => setTimeout(r, 1000 * attempt));
+        const { error } = await supabase
+          .from("research_sessions")
+          .update({
+            results: resultsPayload,
+            sources: resultsPayload.sources,
+            input_tokens:  (meta as any).input_tokens  ?? 0,
+            output_tokens: (meta as any).output_tokens ?? 0,
+            cost_usd:      (meta as any).cost_usd      ?? 0,
+          })
+          .eq("id", id);
+        if (!error) { saveError = null; break; }
+        saveError = error;
+      }
+      if (saveError) throw saveError;
 
       // Track one research usage
       await trackUsage("research");

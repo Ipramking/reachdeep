@@ -1,0 +1,13 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "framework": "vite",
+  "crons": [
+    { "path": "/api/keepalive", "schedule": "0 3 * * *" }
+  ],
+  "routes": [
+    { "handle": "filesystem" },
+    { "src": "/api/keepalive", "dest": "/api/keepalive" },
+    { "src": "/(?<path>.*)", "dest": "/index.html" }
+  ]
+}

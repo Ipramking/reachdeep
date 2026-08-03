@@ -204,7 +204,7 @@ async function callGeminiFallback(opts: {
   userParts: any[];
 }): Promise<any> {
   const { apiKey, systemInstruction, userParts } = opts;
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`;
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key=${apiKey}`;
 
   // Try grounded first, then non-grounded
   for (const useGrounding of [true, false]) {

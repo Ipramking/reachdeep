@@ -156,7 +156,7 @@ async function callGeminiFallback(opts: {
   isResearchMode: boolean;
 }): Promise<any> {
   const { apiKey, systemInstruction, userText, historyParts, isResearchMode } = opts;
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`;
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key=${apiKey}`;
 
   for (const useGrounding of [true, false]) {
     const body: any = {

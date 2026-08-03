@@ -7,6 +7,10 @@ const corsHeaders = {
     "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
+// Anthropic-compatible endpoint. Defaults to the real API but can be pointed
+// at a compatible gateway (e.g. AgentRouter) by setting ANTHROPIC_BASE_URL.
+const ANTHROPIC_BASE = (Deno.env.get("ANTHROPIC_BASE_URL") || "https://api.anthropic.com").replace(/\/$/, "");
+
 async function fetchWithRetry(url: string, options: RequestInit, maxRetries = 3): Promise<Response> {
   let lastResp: Response | null = null;
   for (let attempt = 0; attempt < maxRetries; attempt++) {
@@ -83,10 +87,11 @@ async function callClaude(opts: {
     body.tool_choice = { type: "tool", name: "format_research_section" };
   }
 
-  const resp = await fetch("https://api.anthropic.com/v1/messages", {
+  const resp = await fetch(`${ANTHROPIC_BASE}/v1/messages`, {
     method: "POST",
     headers: {
       "x-api-key": apiKey,
+      "authorization": `Bearer ${apiKey}`,
       "anthropic-version": "2023-06-01",
       "content-type": "application/json",
     },

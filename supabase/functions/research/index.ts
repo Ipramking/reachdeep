@@ -7,6 +7,10 @@ const corsHeaders = {
     "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
+// Anthropic-compatible endpoint. Defaults to the real API but can be pointed
+// at a compatible gateway (e.g. AgentRouter) by setting ANTHROPIC_BASE_URL.
+const ANTHROPIC_BASE = (Deno.env.get("ANTHROPIC_BASE_URL") || "https://api.anthropic.com").replace(/\/$/, "");
+
 // Attachments are uploaded by the client to our own Supabase storage bucket,
 // so the only URLs we should ever fetch server-side are public objects in
 // that bucket. Without this check, a caller could pass an arbitrary URL and
@@ -102,10 +106,11 @@ async function callClaude(opts: {
     tool_choice: { type: "tool", name: "format_research" },
   };
 
-  const resp = await fetch("https://api.anthropic.com/v1/messages", {
+  const resp = await fetch(`${ANTHROPIC_BASE}/v1/messages`, {
     method: "POST",
     headers: {
       "x-api-key": apiKey,
+      "authorization": `Bearer ${apiKey}`,
       "anthropic-version": "2023-06-01",
       "content-type": "application/json",
     },

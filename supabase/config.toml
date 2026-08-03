@@ -1,0 +1,7 @@
+project_id = "rvaajeceqzpysxvttqyk"
+
+[functions.research]
+verify_jwt = false
+
+[functions.elevenlabs-scribe-token]
+verify_jwt = false

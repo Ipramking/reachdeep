@@ -310,6 +310,13 @@ ${ctxBlock}`;
       isResearchMode,
     });
 
+    // Merge real Tavily sources into research-mode results (mirrors Claude path).
+    if (isResearchMode && tavilySources.length > 0 && result.data) {
+      const seen = new Set(tavilySources.map((s) => s.url));
+      const extras = (result.data.sources || []).filter((s: any) => s.url && !seen.has(s.url));
+      result.data.sources = [...tavilySources, ...extras].slice(0, 10);
+    }
+
     return new Response(JSON.stringify(result), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });

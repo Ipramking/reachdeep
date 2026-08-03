@@ -392,6 +392,14 @@ ${outlineSections?.length ? `\nFOLLOW THIS OUTLINE — one ## section per item:\
       userParts: geminiUserParts,
     });
 
+    // Prefer real Tavily sources — merge with any Gemini grounding sources,
+    // deduplicating by URL (mirrors the Claude path above).
+    if (tavilySources.length > 0) {
+      const seen = new Set(tavilySources.map((s) => s.url));
+      const extras = (research.sources || []).filter((s: any) => s.url && !seen.has(s.url));
+      research.sources = [...tavilySources, ...extras].slice(0, 12);
+    }
+
     return new Response(JSON.stringify(research), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
